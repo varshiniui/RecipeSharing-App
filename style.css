@@ -1,0 +1,197 @@
+/*
+ * FINAL CONSOLIDATED STYLESHEET
+ * MyRecipeBook Application
+ * Includes Custom Colors and Hero Section Styling
+ */
+
+/* Custom Color Variables */
+:root {
+    --primary-color: #4CAF50;    /* Green for main actions and branding */
+    --secondary-color: #388E3C;  /* Darker Green for accents */
+    --accent-color: #FFC107;     /* Soft Yellow/Orange for highlights (e.g., quotes) */
+    --background-light: #F8F9FA; /* Light grey for card backgrounds */
+    --text-dark: #343A40;        /* Dark grey for general text */
+    --text-light: #FFFFFF;       /* White text */
+    --muted-text: #6C757D;       /* Muted grey text */
+}
+
+/* Base Body Styling */
+body {
+    background-color: #f2f7f1; /* Very light green-grey background */
+    min-height: 100vh; /* Ensure body takes full height for sticky footer */
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* ✅ fixes right-side overflow issue */
+}
+
+/* Main Content Wrapper */
+.container.my-5 {
+    background-color: white; /* Make sure the recipe card area is white */
+    padding: 2rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,.05);
+    flex-grow: 1; /* Allows content to push footer down */
+    max-width: 100%; /* ✅ ensures it doesn’t overflow viewport */
+    overflow-x: hidden;
+}
+
+/* === Custom Bootstrap Overrides (Ensures consistent branding) === */
+
+/* Navbar Background */
+.navbar.bg-custom-primary {
+    background-color: var(--primary-color) !important;
+}
+
+/* Primary Color/Button Overrides (Used for main actions like Login, Add Recipe) */
+.bg-primary { background-color: var(--primary-color) !important; }
+.text-primary { color: var(--primary-color) !important; }
+
+.btn-primary { 
+    background-color: var(--primary-color); 
+    border-color: var(--primary-color);
+    color: var(--text-light);
+    transition: all 0.3s ease;
+}
+.btn-primary:hover { 
+    background-color: var(--secondary-color); 
+    border-color: var(--secondary-color);
+}
+
+/* Success/Secondary Color Overrides (Used for titles, secondary buttons) */
+.text-success { color: var(--secondary-color) !important; }
+
+.btn-success { 
+    background-color: var(--secondary-color); 
+    border-color: var(--secondary-color);
+    color: var(--text-light);
+    transition: all 0.3s ease;
+}
+.btn-success:hover { 
+    background-color: var(--primary-color); 
+    border-color: var(--primary-color);
+}
+
+/* Adjust the main heading colors */
+h1.display-4.text-secondary {
+    color: var(--secondary-color) !important; 
+}
+
+/* === Recipe Card Styling === */
+
+.card-title.text-primary {
+    color: var(--secondary-color) !important;
+}
+
+.card-img-top {
+    width: 100%;
+    height: 200px; /* Consistent height for all images */
+    object-fit: cover; /* Ensures image covers the area without distortion */
+    border-radius: 0.5rem 0.5rem 0 0;
+}
+
+/* === Add Recipe Button Styling === */
+/* === Floating Add Recipe Button (Fixed position bottom-right) === */
+.add-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, #a3e5d9, #d1b3ff);
+    color: var(--text-light);
+    padding: 0.8rem 1.6rem;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease-in-out;
+    z-index: 1000; /* ✅ Keeps it above other content */
+}
+
+.add-btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #b2ffd9, #d9b3ff);
+    color: var(--text-dark);
+    text-decoration: none;
+}
+
+
+/* === Hero Section Styling ("Cook. Click. Connect.") === */
+
+.hero-section {
+    background: url('background.jpg') no-repeat center center;
+    background-size: cover; 
+    position: relative; 
+    padding: 60px 0; 
+    color: white; 
+    text-align: center;
+    margin-bottom: 3rem; 
+    overflow: hidden; /* ✅ prevent background overflow */
+}
+
+/* Dark/Blurred Overlay */
+.hero-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+/* Quote Text Styling */
+.hero-section h1 {
+    position: relative; 
+    z-index: 10; 
+    font-size: 3.5rem; 
+    font-family: 'Georgia', serif; 
+    color: var(--accent-color) !important;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); 
+    margin-bottom: 1rem;
+}
+
+/* Content Box (Search/Add Buttons) */
+.hero-section .hero-content {
+    position: relative;
+    z-index: 10;
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    max-width: 800px; 
+    margin: 0 auto; 
+}
+
+/* Search button style adjustments */
+.hero-section .hero-content .btn-outline-light {
+    color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    font-weight: bold;
+}
+.hero-section .hero-content .btn-outline-light:hover {
+    background-color: var(--primary-color) !important;
+    color: var(--text-light) !important;
+}
+
+/* Search input focus highlight */
+.hero-section .hero-content .form-control {
+    border-color: var(--primary-color);
+}
+.hero-section .hero-content .form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(76, 175, 80, 0.25); 
+    border-color: var(--primary-color);
+}
+
+/* Footer style to ensure it stays at the bottom */
+footer {
+    width: 100%;
+    margin-top: auto;
+    background-color: var(--background-light);
+    padding: 1rem 0;
+    text-align: center;
+    color: var(--muted-text);
+}
